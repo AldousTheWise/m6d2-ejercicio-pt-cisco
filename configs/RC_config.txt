@@ -1,0 +1,105 @@
+Building configuration...
+
+Current configuration : 1231 bytes
+!
+version 12.4
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname RC
+!
+!
+!
+!
+!
+!
+!
+!
+no ip cef
+ipv6 unicast-routing
+!
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/0
+ description **CONEXION A L3-1**
+ ip address 192.168.100.3 255.255.255.0
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 cisco123
+ duplex auto
+ speed auto
+ ipv6 address 2021:ACAD:ACAD:100::3/64
+!
+interface FastEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Serial0/0/0
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Serial0/0/1
+ description **CONEXION A RB**
+ ip address 192.168.23.3 255.255.255.0
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 cisco123
+ ipv6 address 2021:ACAD:ACAD:23::3/64
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ router-id 3.3.3.3
+ log-adjacency-changes
+ network 192.168.23.0 0.0.0.255 area 0
+ network 192.168.100.0 0.0.0.255 area 0
+!
+ipv6 router ospf 1
+ router-id 3.3.3.3
+ log-adjacency-changes
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
